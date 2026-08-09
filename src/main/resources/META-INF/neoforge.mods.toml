@@ -19,13 +19,13 @@ config = "disableinsecurechattoast.mixins.json"
 [[dependencies.${mod_id}]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.1,)"
+versionRange = "[${neoforge_version},)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.${mod_id}]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.1,)"
+versionRange = "${supported_minecraft_version}"
 ordering = "NONE"
 side = "CLIENT"

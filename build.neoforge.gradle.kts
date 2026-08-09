@@ -4,12 +4,19 @@ plugins {
     id("me.modmuss50.mod-publish-plugin") version "0.8.4"
 }
 
+stonecutter {
+    val (version, loader) = current.project.split('-', limit = 2)
+    properties.tags(version, loader)
+}
+
 repositories {
     mavenCentral()
     maven("https://maven.neoforged.net/releases")
 }
 
-base.archivesName = "${property("mod_id")}-neoforge-mc26.1"
+val javaVersion = property("java_version").toString().toInt()
+
+base.archivesName = "${property("mod_id")}-neoforge-mc${property("minecraft_version")}"
 version = property("mod_version").toString()
 
 java {
@@ -28,13 +35,15 @@ neoForge {
 
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
-    options.release.set(25)
+    options.release.set(javaVersion)
 }
 
 val modExpansions = mapOf(
     "version" to project.version.toString(),
     "mod_id" to property("mod_id").toString(),
-    "mod_name" to property("mod_name").toString()
+    "mod_name" to property("mod_name").toString(),
+    "supported_minecraft_version" to property("supported_minecraft_version").toString(),
+    "neoforge_version" to property("neoforge_version").toString()
 )
 
 tasks.processResources {

@@ -1,0 +1,65 @@
+mod_id = "disableinsecurechattoast"
+mod_name = "DisableInsecureChatToast"
+mod_version = "1.2.0"
+
+# The insecure-chat warning toast is raised from ClientPacketListener. Two things moved:
+#   - the host method: handleServerData -> handleLogin in 1.20.5
+#   - the toast class: ToastComponent   -> ToastManager in 1.21.2
+# Only the first splits the Fabric nodes. The second is a Mojang-mapping rename, and Loom
+# remaps Fabric to intermediary, where the class id is unchanged. NeoForge builds against
+# Mojang mappings directly, so it needs the 1.21.2 node.
+# 1.19 - 1.19.3 have no such toast at all.
+
+# Fabric — loader versions: https://fabricmc.net/develop/
+# Minecraft is shipped deobfuscated from 26.1 on. Older nodes add Mojang mappings and
+# publish the remapped jar, see build.fabric-obf.gradle.kts.
+[fabric."1.19.1"]
+minecraft_version = "1.19.1"
+loader_version = "0.19.3"
+java_version = "17"
+supported_minecraft_version = ">=1.19.1- <1.20.5"
+display_name = "[1.19.1 - 1.20.4]"
+supported_versions = "1.19.1,1.19.2,1.19.3,1.19.4,1.20,1.20.1,1.20.2,1.20.3,1.20.4"
+
+[fabric."1.20.5"]
+minecraft_version = "1.20.5"
+loader_version = "0.19.3"
+java_version = "21"
+supported_minecraft_version = ">=1.20.5- <26.1"
+display_name = "[1.20.5 - 1.21.11]"
+supported_versions = "1.20.5,1.20.6,1.21,1.21.1,1.21.2,1.21.3,1.21.4,1.21.5,1.21.6,1.21.7,1.21.8,1.21.9,1.21.10,1.21.11"
+
+[fabric."26.1"]
+minecraft_version = "26.1"
+loader_version = "0.19.3"
+java_version = "25"
+supported_minecraft_version = ">=26.1-"
+display_name = "[26.1+]"
+supported_versions = "26.1,26.1.1,26.1.2,26.2"
+
+# NeoForge — versions: https://projects.neoforged.net/neoforged/neoforge
+# neoforge_version is the oldest build of the range: neoforge.mods.toml turns it into
+# the open-ended dependency range "[<neoforge_version>,)".
+[neoforge."1.21"]
+minecraft_version = "1.21"
+neoforge_version = "21.0.167"
+java_version = "21"
+supported_minecraft_version = "[1.21,1.21.2)"
+display_name = "[1.21 - 1.21.1]"
+supported_versions = "1.21,1.21.1"
+
+[neoforge."1.21.2"]
+minecraft_version = "1.21.2"
+neoforge_version = "21.2.1-beta"
+java_version = "21"
+supported_minecraft_version = "[1.21.2,26.1)"
+display_name = "[1.21.2 - 1.21.11]"
+supported_versions = "1.21.2,1.21.3,1.21.4,1.21.5,1.21.6,1.21.7,1.21.8,1.21.9,1.21.10,1.21.11"
+
+[neoforge."26.1"]
+minecraft_version = "26.1"
+neoforge_version = "26.1.2.76"
+java_version = "25"
+supported_minecraft_version = "[26.1,)"
+display_name = "[26.1+]"
+supported_versions = "26.1,26.1.1,26.1.2,26.2"

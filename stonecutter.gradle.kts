@@ -3,7 +3,7 @@ plugins {
     id("me.modmuss50.mod-publish-plugin") version "0.8.4"
 }
 
-stonecutter active "26-fabric"
+stonecutter active "26.1-fabric"
 
 stonecutter parameters {
     constants.match(current.project.substringAfterLast('-'), "fabric", "neoforge")
@@ -15,7 +15,10 @@ stonecutter.tasks {
 
 publishMods {
     val githubToken = System.getenv("GITHUB_TOKEN") ?: ""
-    val modVersion = property("mod_version").toString()
+    val modVersion = findProperty("mod_version")?.toString()
+        ?: file("stonecutter.properties.toml").readLines()
+            .first { it.trim().startsWith("mod_version") }
+            .substringAfter('=').trim().trim('"')
 
     dryRun = githubToken.isEmpty()
     version = modVersion

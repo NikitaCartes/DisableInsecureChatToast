@@ -20,7 +20,8 @@
   ],
 
   "depends": {
-    "fabricloader": "*",
-    "minecraft": ">=26.1-"
+    "fabricloader": ">=0.15",
+    "minecraft": "${supported_minecraft_version}",
+    "java": ">=${java_version}"
   }
 }
