@@ -14,7 +14,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(ClientPacketListener.class)
 public class ClientPacketListenerMixin {
 
-    // Two independent moves in the target:
     // 1.20.5 raises the warning from handleLogin instead of handleServerData.
     // 1.21.2 renames ToastComponent to ToastManager.
     //? if >=1.21.2 {
