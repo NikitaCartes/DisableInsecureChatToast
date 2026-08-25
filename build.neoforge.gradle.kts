@@ -1,6 +1,6 @@
 plugins {
     id("java")
-    id("net.neoforged.moddev") version "2.0.141"
+    id("net.neoforged.moddev") version "2.0.150"
     id("me.modmuss50.mod-publish-plugin") version "2.2.0"
 }
 
@@ -12,6 +12,11 @@ stonecutter {
 repositories {
     mavenCentral()
     maven("https://maven.neoforged.net/releases")
+}
+
+dependencies {
+    // NeoForge 20.2.84+ ships MixinExtras itself, but ModDevGradle keeps it off the compile classpath.
+    compileOnly("io.github.llamalad7:mixinextras-common:${property("mixinextras_version")}")
 }
 
 val javaVersion = property("java_version").toString().toInt()
@@ -49,6 +54,7 @@ val modExpansions = mapOf(
 tasks.processResources {
     inputs.properties(modExpansions)
     filesMatching("META-INF/neoforge.mods.toml") { expand(modExpansions) }
+    exclude("fabric.mod.json")
 }
 
 // Stonecutter + NeoForge: generated sources must exist before the MC artifacts are built.
@@ -57,7 +63,7 @@ tasks.named("createMinecraftArtifacts") {
 }
 
 tasks.jar {
-    from("LICENSE")
+    from(rootProject.file("LICENSE"))
 }
 
 tasks.register<Copy>("collectJars") {

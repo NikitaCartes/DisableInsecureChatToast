@@ -1,6 +1,6 @@
 plugins {
     id("java")
-    id("fabric-loom") version "1.17-SNAPSHOT"
+    id("fabric-loom") version "1.19-SNAPSHOT"
     id("me.modmuss50.mod-publish-plugin") version "2.2.0"
 }
 
@@ -34,19 +34,25 @@ tasks.withType<JavaCompile>().configureEach {
     options.release.set(javaVersion)
 }
 
+tasks.named("compileJava") {
+    dependsOn("stonecutterGenerate")
+}
+
 tasks.jar {
-    from("LICENSE")
+    from(rootProject.file("LICENSE"))
 }
 
 val modExpansions = mapOf(
     "version" to project.version.toString(),
     "supported_minecraft_version" to property("supported_minecraft_version").toString(),
-    "java_version" to javaVersion.toString()
+    "java_version" to javaVersion.toString(),
+    "loader_version" to property("loader_version").toString()
 )
 
 tasks.processResources {
     inputs.properties(modExpansions)
     filesMatching("fabric.mod.json") { expand(modExpansions) }
+    exclude("META-INF/neoforge.mods.toml")
 }
 
 tasks.register<Copy>("collectJars") {

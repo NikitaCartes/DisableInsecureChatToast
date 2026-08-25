@@ -10,13 +10,13 @@ pluginManagement {
 }
 
 plugins {
-    id("dev.kikugie.stonecutter") version "0.9.2"
+    id("dev.kikugie.stonecutter") version "0.9.8"
 }
 
 stonecutter {
     create(rootProject) {
         // Obfuscated Fabric
-        listOf("1.19.1", "1.20.5").forEach { mc ->
+        listOf("1.19.1", "1.20.5", "1.21.2").forEach { mc ->
             versions("$mc-fabric" to mc).buildscript("build.fabric-obf.gradle.kts")
         }
         // Deobfuscated Fabric

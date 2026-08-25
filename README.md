@@ -6,7 +6,7 @@ This client-side mod deletes the warning toast about connecting to a server with
 
 There is nothing to configure — install it and the toast is gone.
 
-Available for Fabric and NeoForge on Minecraft 26.1+.
+Available for Fabric and NeoForge on Minecraft 1.19.1–26.4+
 
 [CurseForge](https://www.curseforge.com/minecraft/mc-mods/disable-insecure-chat-toast)  
 [Modrinth](https://modrinth.com/mod/disableinsecurechattoast)  
