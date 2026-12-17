@@ -54,7 +54,7 @@ val modExpansions = mapOf(
 tasks.processResources {
     inputs.properties(modExpansions)
     filesMatching("META-INF/neoforge.mods.toml") { expand(modExpansions) }
-    exclude("fabric.mod.json")
+    exclude("fabric.mod.json", "META-INF/mods.toml", "pack.mcmeta")
 }
 
 // Stonecutter + NeoForge: generated sources must exist before the MC artifacts are built.

@@ -1,6 +1,10 @@
 package xyz.nikitacartes.disableinsecurechattoast.mixin;
 
+//? if forge {
+/*import org.spongepowered.asm.mixin.injection.Redirect;
+*///?} else {
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+//?}
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.gui.components.toasts.Toast;
 //? if >=1.21.2 {
@@ -29,6 +33,13 @@ public class ClientPacketListenerMixin {
                     target = "Lnet/minecraft/client/gui/components/toasts/ToastComponent;addToast(Lnet/minecraft/client/gui/components/toasts/Toast;)V"))
     private boolean cancelAdding(final ToastComponent instance, final Toast toast) {
         return false;
+    }
+    *///?} elif forge {
+    /*// Forge does not ship MixinExtras; suppress the toast call with a plain Mixin redirect.
+    @Redirect(method = "handleServerData(Lnet/minecraft/network/protocol/game/ClientboundServerDataPacket;)V",
+            at = @At(value = "INVOKE",
+                    target = "Lnet/minecraft/client/gui/components/toasts/ToastComponent;addToast(Lnet/minecraft/client/gui/components/toasts/Toast;)V"))
+    private void cancelAdding(final ToastComponent instance, final Toast toast) {
     }
     *///?} else {
     /*@WrapWithCondition(method = "handleServerData(Lnet/minecraft/network/protocol/game/ClientboundServerDataPacket;)V",
